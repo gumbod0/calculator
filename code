@@ -86,4 +86,4 @@ while True:
         history.append(result_str)
         
     print(f"\nРезультат: {result_str}")
-***
+
