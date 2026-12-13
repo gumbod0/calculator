@@ -29,6 +29,7 @@ def get_numbers():
 print("=" * 30)
 print("   Простой консольный калькулятор")
 
+history = []
 
 while True:
     
