@@ -16,15 +16,18 @@ def divide(x, y):
         return None
     return x / y
 
-def get_numbers():
-    """Запрашивает у пользователя два числа с защитой от некорректного ввода."""
+def get_number(prompt):
+    """Запрашивает одно число, пока пользователь не введёт его корректно."""
     while True:
         try:
-            num1 = float(input("Введите первое число: "))
-            num2 = float(input("Введите второе число: "))
-            return num1, num2
+            return float(input(prompt))
         except ValueError:
-            print("Ошибка! Вводите только цифры. Попробуйте еще раз.\n")
+            print("Ошибка! Введите число и попробуйте ещё раз.\n")
+
+
+def get_numbers():
+    """Запрашивает два числа, сохраняя уже принятый ввод."""
+    return get_number("Введите первое число: "), get_number("Введите второе число: ")
 
 print("=" * 30)
 print("   Простой консольный калькулятор")
