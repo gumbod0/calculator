@@ -20,7 +20,7 @@ def get_number(prompt):
     """Запрашивает одно число, пока пользователь не введёт его корректно."""
     while True:
         try:
-            return float(input(prompt))
+            return float(input(prompt).replace(",", "."))
         except ValueError:
             print("Ошибка! Введите число и попробуйте ещё раз.\n")
 
