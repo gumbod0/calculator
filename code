@@ -16,11 +16,19 @@ def divide(x, y):
         return None
     return x / y
 
+def read_input(prompt):
+    try:
+        return input(prompt)
+    except (EOFError, KeyboardInterrupt):
+        print("\nДо свидания!")
+        raise SystemExit(0)
+
+
 def get_number(prompt):
     """Запрашивает одно число, пока пользователь не введёт его корректно."""
     while True:
         try:
-            return float(input(prompt).replace(",", "."))
+            return float(read_input(prompt).replace(",", "."))
         except ValueError:
             print("Ошибка! Введите число и попробуйте ещё раз.\n")
 
@@ -44,7 +52,7 @@ while True:
     print("5. История вычислений")
     print("6. Выход")
 
-    choice = input("Ваш выбор (1-6): ")
+    choice = read_input("Ваш выбор (1-6): ")
 
     if choice == '5':
         # Блок отображения истории
