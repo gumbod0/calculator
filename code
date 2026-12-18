@@ -1,3 +1,6 @@
+from math import isfinite
+
+
 def add(x, y):
     
     return x + y
@@ -28,9 +31,14 @@ def get_number(prompt):
     """Запрашивает одно число, пока пользователь не введёт его корректно."""
     while True:
         try:
-            return float(read_input(prompt).replace(",", "."))
+            number = float(read_input(prompt).replace(",", "."))
         except ValueError:
             print("Ошибка! Введите число и попробуйте ещё раз.\n")
+            continue
+
+        if isfinite(number):
+            return number
+        print("Ошибка! Введите конечное число и попробуйте ещё раз.\n")
 
 
 def get_numbers():
