@@ -80,8 +80,6 @@ while True:
 
     # Запрос чисел
     num1, num2 = get_numbers()
-    
-    result_str = ""
 
     # Выполнение выбранной операции
     if choice == '1':
@@ -96,11 +94,12 @@ while True:
     elif choice == '4':
         result = divide(num1, num2)
         op_symbol = '/'
-        if result is None:
-            result_str = f"Ошибка: {num1} / {num2} — деление на ноль!"
 
-    # Формирование и ВЫВОД результата
-    if not result_str and choice != '4' or (choice == '4' and result is not None):
+    if result is None:
+        result_str = f"Ошибка: {num1} / {num2} — деление на ноль!"
+    elif not isfinite(result):
+        result_str = "Ошибка: результат выходит за пределы допустимого диапазона."
+    else:
         result_str = f"{num1} {op_symbol} {num2} = {result}"
         # Сохраняем успешное действие в историю
         history.append(result_str)
