@@ -49,6 +49,7 @@ print("=" * 30)
 print("   Простой консольный калькулятор")
 
 history = []
+operation_aliases = {'+': '1', '-': '2', '*': '3', '/': '4'}
 
 while True:
     
@@ -60,7 +61,8 @@ while True:
     print("5. История вычислений")
     print("6. Выход")
 
-    choice = read_input("Ваш выбор (1-6): ")
+    choice = read_input("Ваш выбор (1–6 или +, -, *, /): ").strip()
+    choice = operation_aliases.get(choice, choice)
 
     if choice == '5':
         # Блок отображения истории
@@ -75,7 +77,7 @@ while True:
         print("\nДо свидания!")
         break
     elif choice not in ['1', '2', '3', '4']:
-        print("Неверный выбор. Пожалуйста, введите число от 1 до 6.")
+        print("Неверный выбор. Пожалуйста, введите число от 1 до 6 или знак +, -, *, /.")
         continue
 
     # Запрос чисел
