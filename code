@@ -45,66 +45,71 @@ def get_numbers():
     """Запрашивает два числа, сохраняя уже принятый ввод."""
     return get_number("Введите первое число: "), get_number("Введите второе число: ")
 
-print("=" * 30)
-print("   Простой консольный калькулятор")
 
-history = []
-operation_aliases = {'+': '1', '-': '2', '*': '3', '/': '4'}
+def main():
+    print("=" * 30)
+    print("   Простой консольный калькулятор")
 
-while True:
-    
-    print("\nВыберите операцию:")
-    print("1. Сложение (+)")
-    print("2. Вычитание (-)")
-    print("3. Умножение (*)")
-    print("4. Деление (/)")
-    print("5. История вычислений")
-    print("6. Выход")
+    history = []
+    operation_aliases = {'+': '1', '-': '2', '*': '3', '/': '4'}
 
-    choice = read_input("Ваш выбор (1–6 или +, -, *, /): ").strip()
-    choice = operation_aliases.get(choice, choice)
+    while True:
 
-    if choice == '5':
-        # Блок отображения истории
-        if not history:
-            print("\nИстория пока пуста.")
+        print("\nВыберите операцию:")
+        print("1. Сложение (+)")
+        print("2. Вычитание (-)")
+        print("3. Умножение (*)")
+        print("4. Деление (/)")
+        print("5. История вычислений")
+        print("6. Выход")
+
+        choice = read_input("Ваш выбор (1–6 или +, -, *, /): ").strip()
+        choice = operation_aliases.get(choice, choice)
+
+        if choice == '5':
+            # Блок отображения истории
+            if not history:
+                print("\nИстория пока пуста.")
+            else:
+                print("\n--- История вычислений ---")
+                for record in history:
+                    print(record)
+            continue
+        elif choice == '6':
+            print("\nДо свидания!")
+            break
+        elif choice not in ['1', '2', '3', '4']:
+            print("Неверный выбор. Пожалуйста, введите число от 1 до 6 или знак +, -, *, /.")
+            continue
+
+        # Запрос чисел
+        num1, num2 = get_numbers()
+
+        # Выполнение выбранной операции
+        if choice == '1':
+            result = add(num1, num2)
+            op_symbol = '+'
+        elif choice == '2':
+            result = subtract(num1, num2)
+            op_symbol = '-'
+        elif choice == '3':
+            result = multiply(num1, num2)
+            op_symbol = '*'
+        elif choice == '4':
+            result = divide(num1, num2)
+            op_symbol = '/'
+
+        if result is None:
+            result_str = f"Ошибка: {num1} / {num2} — деление на ноль!"
+        elif not isfinite(result):
+            result_str = "Ошибка: результат выходит за пределы допустимого диапазона."
         else:
-            print("\n--- История вычислений ---")
-            for record in history:
-                print(record)
-        continue
-    elif choice == '6':
-        print("\nДо свидания!")
-        break
-    elif choice not in ['1', '2', '3', '4']:
-        print("Неверный выбор. Пожалуйста, введите число от 1 до 6 или знак +, -, *, /.")
-        continue
+            result_str = f"{num1} {op_symbol} {num2} = {result}"
+            # Сохраняем успешное действие в историю
+            history.append(result_str)
 
-    # Запрос чисел
-    num1, num2 = get_numbers()
+        print(f"\nРезультат: {result_str}")
 
-    # Выполнение выбранной операции
-    if choice == '1':
-        result = add(num1, num2)
-        op_symbol = '+'
-    elif choice == '2':
-        result = subtract(num1, num2)
-        op_symbol = '-'
-    elif choice == '3':
-        result = multiply(num1, num2)
-        op_symbol = '*'
-    elif choice == '4':
-        result = divide(num1, num2)
-        op_symbol = '/'
 
-    if result is None:
-        result_str = f"Ошибка: {num1} / {num2} — деление на ноль!"
-    elif not isfinite(result):
-        result_str = "Ошибка: результат выходит за пределы допустимого диапазона."
-    else:
-        result_str = f"{num1} {op_symbol} {num2} = {result}"
-        # Сохраняем успешное действие в историю
-        history.append(result_str)
-        
-    print(f"\nРезультат: {result_str}")
-
+if __name__ == "__main__":
+    main()
